@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B8502E">
 <title>Around</title>
+<script>try{var __s=JSON.parse(localStorage.getItem('around-settings-v1')||'{}'),__d=__s.theme==='dark'||((__s.theme||'auto')==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',__d?'dark':'light');if(__s.text==='l'||__s.text==='xl')document.documentElement.setAttribute('data-text',__s.text);if(__s.calm)document.documentElement.classList.add('calm')}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -153,7 +154,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pill.ok { background: var(--ok-soft); color: var(--ok); }
 .pill.mid { background: var(--cafe-bg); color: var(--cafe-fg); }
 .pill.closed { background: var(--bad-soft); color: var(--bad); }
-.pill.unk { background: var(--unk-soft); color: var(--unk); }
+.pill.unk { background: transparent; color: var(--unk); font-weight: 500; opacity: .75; padding-left: 0; }
 .tag { font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
 .confirm { font-size: 12.5px; color: var(--ink-2); }
 
@@ -218,6 +219,43 @@ header { align-items: center; }
 .icard[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .icard[aria-pressed="true"] .ic { background: rgba(255,255,255,.22); color: var(--accent-ink); }
 .icard[aria-pressed="true"] .id { color: var(--accent-ink); opacity: .9; }
+.hx { border-radius: 18px; padding: 16px; color: #fff; background: linear-gradient(135deg, #B8502E 0%, #8F3A1C 100%); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 20px rgba(143,58,28,.25); }
+.hx .top { display: flex; align-items: center; gap: 12px; }
+.hx .ico svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.hx .temp { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.02em; }
+.hx .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hx .tt { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.hx .ss { font-size: 13px; color: #FFF3EA; line-height: 1.3; }
+.hx .days { display: flex; gap: 8px; border-top: 1px solid rgba(255,255,255,.3); padding-top: 10px; }
+.hx .day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.hx .day svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tip { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer; }
+.tip .ic { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; }
+.tip .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tip .tx { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.tip .kick { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--accent-dark); }
+.tip b { font-family: var(--font-display); font-size: 16.5px; line-height: 1.2; }
+.tip .sub { font-size: 13px; color: var(--ink-2); }
+.tip .ch { flex: none; color: var(--accent); font-size: 24px; line-height: 1; }
+.sech { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.sech h3 { font-family: var(--font-display); font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.sech .sm { font-size: 13px; color: var(--ink-2); }
+.sech button { background: transparent; border: 0; padding: 4px 0; font-weight: 600; font-size: 13.5px; color: var(--accent); cursor: pointer; }
+.qrow, .evrow { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 16px 6px; margin-inline: -16px; scrollbar-width: none; scroll-padding-inline: 16px; -webkit-overflow-scrolling: touch; }
+.qrow::-webkit-scrollbar, .evrow::-webkit-scrollbar { display: none; }
+.qtile { flex: none; scroll-snap-align: start; width: 108px; height: 98px; border-radius: 16px; border: 0; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; cursor: pointer; color: #F7EDE0; background: linear-gradient(160deg, #46322C, #2A2224); box-shadow: 0 4px 12px rgba(42,34,36,.2); }
+.qtile svg { width: 26px; height: 26px; fill: none; stroke: #F0AE92; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.qtile span { font-weight: 600; font-size: 13.5px; line-height: 1.2; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ccard { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px; cursor: pointer; }
+.ccard .tile { width: 46px; height: 46px; flex: none; }
+.ccard .cn { display: flex; flex-direction: column; min-width: 0; }
+.ccard b { font-family: var(--font-display); font-size: 15.5px; line-height: 1.15; }
+.ccard span { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.evc { flex: none; scroll-snap-align: start; width: 224px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer; }
+.evc b { font-family: var(--font-display); font-size: 16px; line-height: 1.2; }
+.evc .meta { font-size: 13px; }
+.evc.none { width: 100%; cursor: default; border-style: dashed; }
 .scrollrow { display: flex; flex-wrap: wrap; gap: 8px; }
 .scrollrow .chip { flex: none; }
 .filterbar { display: flex; align-items: center; gap: 10px; }
@@ -229,6 +267,175 @@ header { align-items: center; }
 .card.featured .tile { width: 64px; height: 64px; }
 .card.featured { grid-template-columns: 64px minmax(0, 1fr); }
 .card { border-radius: 16px; }
+
+/* Sürüm 20: mekan kartları */
+.card { position: relative; overflow: hidden; border-color: transparent; box-shadow: 0 1px 2px rgba(80, 40, 20, .06), 0 6px 16px rgba(80, 40, 20, .07); padding: 14px 14px 14px 18px; gap: 14px; transition: transform .15s ease, box-shadow .2s ease; animation: cardIn .4s ease both; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cafe-fg); }
+.card.c-park::before { background: var(--park-fg); }
+.card.c-activity::before { background: var(--act-fg); }
+.card.c-food::before { background: var(--food-fg); }
+.card:active { transform: scale(.985); }
+.card .tile { width: 58px; height: 58px; border-radius: 16px; box-shadow: inset 0 -6px 12px rgba(0, 0, 0, .04); }
+.card .tile svg { width: 28px; height: 28px; }
+.card .name { font-size: 18px; letter-spacing: -.01em; }
+.card .meta { font-size: 13px; }
+.card .act { border-radius: 999px; padding: 7px 14px; transition: background .15s, transform .1s; }
+.card .act:active { transform: scale(.96); }
+.card .act.primary { box-shadow: 0 3px 8px rgba(184, 80, 46, .28); }
+.card .pill { padding: 3px 10px; } .card .pill.unk { padding-left: 0; }
+.card.featured { padding: 16px 16px 16px 20px; box-shadow: 0 10px 26px rgba(184, 80, 46, .20); }
+.card.featured::before { width: 6px; background: linear-gradient(180deg, var(--accent), #8f3a1d); }
+.list > .card:nth-child(2) { animation-delay: .05s; } .list > .card:nth-child(3) { animation-delay: .1s; } .list > .card:nth-child(4) { animation-delay: .15s; } .list > .card:nth-child(n+5) { animation-delay: .2s; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; transition: none; } }
+
+.srch { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 999px; padding: 4px 8px 4px 16px; box-shadow: 0 10px 22px -12px rgba(80, 40, 20, .55), inset 0 0 0 1.5px rgba(184, 80, 46, .18); }
+.srch:focus-within { box-shadow: 0 10px 22px -12px rgba(80, 40, 20, .55), inset 0 0 0 2px var(--accent); }
+.srch svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.srch input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; padding: 11px 0; outline: none; }
+.srch input::-webkit-search-cancel-button, .srch input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.srch input::placeholder { color: #8d7b72; }
+.srch button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--accent-soft); color: var(--accent-dark); font-size: 20px; line-height: 1; cursor: pointer; }
+.srchres { list-style: none; margin: -6px 0 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border-radius: 20px; box-shadow: 0 14px 28px -14px rgba(80, 40, 20, .6); }
+.srchres button { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: transparent; border: 0; border-radius: 14px; padding: 8px 10px; cursor: pointer; }
+.srchres button:active, .srchres button:hover { background: var(--accent-soft); }
+.srchres .tile { width: 38px; height: 38px; border-radius: 50%; flex: none; }
+.srchres .tile svg { width: 20px; height: 20px; }
+.srchres .sn { display: flex; flex-direction: column; min-width: 0; }
+.srchres b { font-family: var(--font-display); font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
+.srchres span.sm { font-size: 12.5px; color: var(--ink-2); }
+.srchres { max-height: 62vh; overflow-y: auto; overscroll-behavior: contain; }
+.srchres .none { padding: 12px 10px; color: var(--ink-2); font-size: 14px; }
+
+/* Sürüm 20: Bursa çinisi esinli arayüz */
+:root { --cini: #11787A; --cini-soft: #D3ECEA; --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.1'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Cpath d='M32 20l5 7 7 5-7 5-5 7-5-7-7-5 7-5z'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E"); }
+body { background-image: radial-gradient(120% 60% at 100% 0%, rgba(255, 244, 232, .75), transparent 60%); background-attachment: fixed; }
+/* Sürüm 20: arka plan, sıcak kağıt ve çini dokusu */
+body { background-color: #EBCDBA; background-image: radial-gradient(90% 50% at 100% 0%, rgba(255, 246, 236, .85), transparent 65%), radial-gradient(80% 45% at 0% 100%, rgba(214, 150, 118, .35), transparent 70%), linear-gradient(180deg, #F0D5C3 0%, #E8C4AE 55%, #E2B9A1 100%); background-attachment: fixed; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23B8502E' stroke-width='1'%3E%3Cpath d='M36 10l7.5 18.5L62 36l-18.5 7.5L36 62l-7.5-18.5L10 36l18.5-7.5z'/%3E%3Cpath d='M36 22l5 8.500 8.500 5.500-8.500 5.500L36 50l-5-8.500L22.500 36l8.500-5.500z'/%3E%3Cpath d='M0 0l5 5-5 5-5-5zM72 0l5 5-5 5-5-5zM0 72l5 5-5 5-5-5zM72 72l5 5-5 5-5-5z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 72px 72px; opacity: .075; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .25) 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .25) 70%, transparent 100%); }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 160px 160px; opacity: .28; mix-blend-mode: multiply; }
+.brand { font-size: 34px; letter-spacing: -0.035em; }
+.brand::after { width: .24em; height: .24em; margin-left: .06em; background: var(--cini); box-shadow: 0 0 0 .1em var(--cini-soft); }
+.hx { position: relative; overflow: hidden; border-radius: 26px; padding: 18px 18px 14px; gap: 14px; background: radial-gradient(circle at 88% 8%, rgba(255, 196, 140, .55) 0, rgba(255, 196, 140, 0) 42%), linear-gradient(150deg, #C4572F 0%, #8F3A1C 70%, #6E2A14 100%); box-shadow: 0 18px 34px -12px rgba(110, 42, 20, .55); isolation: isolate; }
+.hx::before { content: ""; position: absolute; inset: 0; background-image: var(--star); background-size: 64px 64px; opacity: .13; z-index: -1; -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 70%); mask-image: linear-gradient(200deg, #000 0%, transparent 70%); }
+.hx .where { font-size: 13px; font-weight: 600; letter-spacing: .01em; color: #FFE6D3; }
+.hx .temp { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; margin-left: auto; }
+.hx .ico { order: 3; }
+.hx .top { align-items: center; gap: 14px; }
+.hx .txt { flex: 1; }
+.hx .tt { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.hx .days { border-top: 0; padding-top: 0; gap: 6px; }
+.hx .day { background: rgba(255, 255, 255, .13); border-radius: 16px; padding: 9px 4px; backdrop-filter: blur(2px); }
+.tip { border: 0; border-radius: 20px; padding: 14px 16px; background: linear-gradient(100deg, var(--cini-soft), var(--surface) 70%); box-shadow: 0 8px 20px -10px rgba(17, 120, 122, .45); }
+.tip .ic { width: 46px; height: 46px; border-radius: 50%; background: var(--cini); color: #fff; }
+.tip .kick { color: var(--cini); }
+.sech { align-items: center; }
+.sech h3 { font-size: 21px; display: flex; align-items: center; gap: 8px; }
+.sech h3::before { content: ""; width: 14px; height: 14px; flex: none; background: var(--cini); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.qtile { position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(160deg, #4A2E24, #2A1A16) !important; box-shadow: 0 10px 18px -10px rgba(42, 26, 22, .7); isolation: isolate; }
+.qtile::before { content: ""; position: absolute; right: -22px; top: -22px; width: 84px; height: 84px; background-image: var(--star); background-size: 42px 42px; opacity: .16; z-index: -1; }
+.qtile svg { stroke: #FFB898; }
+.ccard { border: 0; border-radius: 20px; padding: 12px; box-shadow: 0 8px 18px -12px rgba(80, 40, 20, .5); position: relative; overflow: hidden; }
+.ccard:has(.tile.cafe) { background: linear-gradient(135deg, #EFD9BC, var(--surface) 75%); }
+.ccard:has(.tile.food) { background: linear-gradient(135deg, #F1DE9E, var(--surface) 75%); }
+.ccard:has(.tile.park) { background: linear-gradient(135deg, #CFE5C3, var(--surface) 75%); }
+.ccard:has(.tile.activity) { background: linear-gradient(135deg, #DCCBE6, var(--surface) 75%); }
+.ccard .tile { width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, .7); }
+.ccard b { font-size: 16.5px; }
+#home .hcard { border: 0; border-radius: 20px; box-shadow: 0 8px 18px -12px rgba(80, 40, 20, .5); }
+#home .hcard .ic { border-radius: 50%; }
+.evc { border: 0; border-radius: 20px; box-shadow: 0 8px 18px -12px rgba(80, 40, 20, .5); border-top: 4px solid var(--cini); }
+nav.tabbar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin-inline: auto; border: 0; border-radius: 26px; padding: 6px; background: rgba(251, 245, 236, .94); backdrop-filter: blur(10px); box-shadow: 0 12px 30px -8px rgba(60, 30, 16, .45); }
+nav .tab { border-radius: 20px; transition: background .2s, color .2s; }
+nav .tab[aria-current="page"] { background: var(--accent-soft); color: var(--accent-dark); }
+nav.tabbar.slim { padding: 3px 6px; }
+
+.evc.none { border: 2px dashed var(--line); box-shadow: none; background: transparent; }
+/* Sürüm 21: menü, ayarlar, koyu tema */
+header { align-items: center; }
+.hl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.menubtn { position: relative; border: 1px solid var(--line) !important; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 14px -8px rgba(80, 40, 20, .6); flex: none; }
+.menubtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menubtn i { position: absolute; top: 9px; right: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
+.drawer { position: fixed; inset: 0; z-index: 1300; }
+.dscrim { position: absolute; inset: 0; background: rgba(30, 14, 8, .5); animation: dfade .2s ease; }
+.dpanel { position: absolute; left: 0; top: 0; bottom: 0; width: min(86vw, 340px); background: var(--surface); box-shadow: 18px 0 40px -12px rgba(0, 0, 0, .5); display: flex; flex-direction: column; padding: calc(18px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px)); gap: 10px; overflow-y: auto; animation: dslide .24s ease; }
+.dhead { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 6px; }
+.dhead b { font-family: var(--font-display); font-size: 26px; letter-spacing: -.03em; }
+.dhead button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent-soft); color: var(--accent-dark); font-size: 22px; cursor: pointer; }
+.ditem { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 16px; padding: 11px 10px; cursor: pointer; font-size: 16px; font-weight: 600; }
+.ditem:hover, .ditem:active { background: var(--accent-soft); }
+.ditem .di { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; flex: none; }
+.ditem .di svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ditem .dt { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.ditem .dt small { font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+.ditem .bd { min-width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 12.5px; display: grid; place-items: center; padding: 0 6px; }
+.dsep { height: 1px; background: var(--line); margin: 4px 8px; opacity: .7; }
+.dfoot { margin: auto 0 0; padding: 8px 10px 0; font-size: 12.5px; color: var(--ink-2); }
+@keyframes dslide { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes dfade { from { opacity: 0; } to { opacity: 1; } }
+.sheet { position: fixed; inset: 0; z-index: 1200; background: var(--bg); overflow-y: auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+.sheet > * { max-width: 640px; margin-inline: auto; }
+.shead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.shead button { background: var(--surface); border: 0; border-radius: 999px; padding: 9px 14px; font-weight: 600; color: var(--accent-dark); cursor: pointer; box-shadow: 0 6px 14px -8px rgba(80, 40, 20, .6); }
+.shead h2 { font-family: var(--font-display); font-size: 24px; letter-spacing: -.02em; margin: 0; }
+.sbody { display: flex; flex-direction: column; gap: 14px; }
+.sgroup { background: var(--surface); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 18px -14px rgba(80, 40, 20, .6); }
+.sgroup h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+.sgroup p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.seg { display: flex; background: var(--accent-soft); border-radius: 999px; padding: 4px; gap: 4px; }
+.seg button { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 9px 6px; font-weight: 600; color: var(--accent-dark); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 4px 10px -4px rgba(184, 80, 46, .7); }
+.srow { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.srow .st { display: flex; flex-direction: column; gap: 1px; }
+.srow .st small { color: var(--ink-2); font-size: 12.5px; }
+.sw { position: relative; width: 50px; height: 30px; flex: none; border-radius: 15px; border: 0; background: var(--line); cursor: pointer; transition: background .2s; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
+.sw[aria-checked="true"] { background: var(--cini); }
+.sw[aria-checked="true"]::after { transform: translateX(20px); }
+.nitem { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border-radius: 18px; padding: 12px; }
+.nitem .di { width: 38px; height: 38px; border-radius: 50%; background: var(--cini-soft); color: var(--cini); display: grid; place-items: center; flex: none; }
+.nitem .di svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nitem b { font-family: var(--font-display); font-size: 16px; }
+.nitem .nm { font-size: 14px; color: var(--ink-2); }
+.nitem .nd { font-size: 12px; color: var(--ink-2); }
+.nitem .new { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.nitem.go { cursor: pointer; }
+.stars { display: flex; gap: 6px; justify-content: center; }
+.stars button { background: transparent; border: 0; font-size: 38px; line-height: 1; color: var(--line); cursor: pointer; padding: 2px; transition: transform .1s; }
+.stars button[aria-checked="true"], .stars button.on { color: #E8A33A; }
+.stars button:active { transform: scale(.9); }
+.sbody textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.sbtn { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 16px -8px rgba(184, 80, 46, .8); }
+.sbtn.alt { background: var(--accent-soft); color: var(--accent-dark); box-shadow: none; }
+.sbtn[disabled] { opacity: .5; cursor: default; }
+.faq details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq details:last-child { border-bottom: 0; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.linkbox { display: flex; gap: 8px; }
+.linkbox input { flex: 1; min-width: 0; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
+.wrap { zoom: var(--zoom, 1); }
+html[data-text="l"] { --zoom: 1.08; }
+html[data-text="xl"] { --zoom: 1.16; }
+/* koyu tema */
+html[data-theme="dark"] { color-scheme: dark; --bg: #1C1411; --surface: #2B201C; --ink: #F5E9E1; --ink-2: #CDB8AC; --line: #4D3B33; --accent: #D2623B; --accent-soft: #4B2D21; --accent-dark: #F2A688; --pop: #5BB5B7; --cini: #52B8B6; --cini-soft: #1E3B3B; --ok: #72D69C; --ok-soft: #1F3B2C; --bad: #FF9188; --bad-soft: #46211D; --unk: #BDB4AE; --unk-soft: #353030; --cafe-bg: #40301F; --cafe-fg: #EBCB9F; --park-bg: #243826; --park-fg: #9FD98F; --act-bg: #35293F; --act-fg: #D2A9E4; --food-bg: #3D3416; --food-fg: #EBD27A; }
+html[data-theme="dark"] body { background-color: #1C1411; background-image: radial-gradient(90% 50% at 100% 0%, rgba(120, 60, 36, .35), transparent 65%), radial-gradient(80% 45% at 0% 100%, rgba(82, 184, 182, .08), transparent 70%), linear-gradient(180deg, #221813 0%, #1C1411 60%, #171010 100%); }
+html[data-theme="dark"] body::before { opacity: .06; filter: invert(1) sepia(1) saturate(2) hue-rotate(-20deg); }
+html[data-theme="dark"] body::after { opacity: .12; mix-blend-mode: screen; }
+html[data-theme="dark"] .ccard:has(.tile.cafe) { background: linear-gradient(135deg, #4A3622, var(--surface) 75%); }
+html[data-theme="dark"] .ccard:has(.tile.food) { background: linear-gradient(135deg, #4A3F18, var(--surface) 75%); }
+html[data-theme="dark"] .ccard:has(.tile.park) { background: linear-gradient(135deg, #2B4429, var(--surface) 75%); }
+html[data-theme="dark"] .ccard:has(.tile.activity) { background: linear-gradient(135deg, #3F2F4C, var(--surface) 75%); }
+html[data-theme="dark"] .ccard .tile { background: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .tip { background: linear-gradient(100deg, var(--cini-soft), var(--surface) 70%); }
+html[data-theme="dark"] nav.tabbar { background: rgba(43, 32, 28, .94); }
+html[data-theme="dark"] .qtile { background: linear-gradient(160deg, #3A241B, #1E1310) !important; }
+html[data-theme="dark"] .leaflet-tile-pane { filter: brightness(.72) contrast(1.05) saturate(.8); }
+html[data-theme="dark"] .card { box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .toast { background: var(--surface); }
+.card { border-radius: 20px; }
 .sec, .mapbox { border-radius: 16px; }
 #map { height: 52vh; min-height: 300px; }
 .lvl { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -319,7 +526,11 @@ header { align-items: center; }
 
 /* Ana ekran ve öneri modu */
 #home .intents { grid-template-columns: 1fr; }
-.hcard { min-height: 150px; }
+#home .hcard { display: grid; grid-template-columns: 40px 1fr auto; column-gap: 14px; row-gap: 0; align-items: center; text-align: left; min-height: 0; padding: 11px 14px; }
+#home .hcard .ic { grid-row: 1 / span 2; grid-column: 1; width: 40px; height: 40px; align-self: center; }
+#home .hcard .it, #home .hcard .id { grid-column: 2; }
+#home .hcard::after { content: "›"; grid-column: 3; grid-row: 1 / span 2; color: var(--accent); font-size: 24px; line-height: 1; }
+#home #homeCards { gap: 8px; }
 .dcard { min-height: 72px; padding: 14px 10px; gap: 2px; }
 .dcard .it { font-size: 16px; }
 #rstep1, #rstep2, #rstep3, #rstep4 { text-align: center; }
@@ -336,7 +547,7 @@ header { align-items: center; }
 <noscript>Around çalışmak için JavaScript'e ihtiyaç duyuyor.</noscript>
 <div class="wrap">
   <header>
-    <h1 class="brand">Around</h1>
+    <div class="hl"><button class="menubtn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><i id="menuDot" hidden></i></button><h1 class="brand">Around</h1></div>
     <button class="live-btn small" id="locBtn" type="button">Konumumu bul</button>
   </header>
   <p class="locline" id="locStatus" role="status">Yakındaki yerler için konumuna izin ver.</p>
@@ -347,7 +558,15 @@ header { align-items: center; }
         <h2>Bugün ne yapıyorsun?</h2>
         <p>Sana uygun yeri bulalım.</p>
       </div>
+      <div class="srch" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="srchIn" type="search" placeholder="Mekan ara, adını yaz" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Mekan ara">
+        <button id="srchX" type="button" aria-label="Aramayı temizle" hidden>×</button>
+      </div>
+      <ul class="srchres" id="srchRes" hidden></ul>
       <div class="weather" id="weather" hidden></div>
+      <div id="homeWx" hidden></div>
+      <div id="homeTip" hidden></div>
       <div class="intents" id="homeCards">
         <button class="icard hcard" type="button" id="goNear">
           <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span>
@@ -365,6 +584,9 @@ header { align-items: center; }
           <span class="id">İkimize de yakın yerler</span>
         </button>
       </div>
+      <div id="homeQuick"></div>
+      <div id="homeCats" hidden></div>
+      <div id="homeEvents"></div>
     </section>
 
     <section class="view" id="exploreTop" aria-label="Keşfet" hidden>
@@ -376,7 +598,7 @@ header { align-items: center; }
         </div>
         <div class="intents" id="intentCards"></div>
         <div class="near" id="near"></div>
-        <p class="foot" style="text-align:center">Sürüm 18 · 5 Kasım</p>
+        <p class="foot" style="text-align:center">Sürüm 21 · 19 Aralık</p>
       </section>
 
       <section class="view" id="step2" hidden>
@@ -481,6 +703,18 @@ header { align-items: center; }
 
 <div class="cmpbar" id="cmpBar" hidden></div>
 
+<div class="drawer" id="drawer" hidden>
+  <div class="dscrim" id="dscrim"></div>
+  <aside class="dpanel" role="dialog" aria-modal="true" aria-label="Menü">
+    <div class="dhead"><b>Around</b><button id="dclose" type="button" aria-label="Menüyü kapat">×</button></div>
+    <div id="dlist"></div>
+    <p class="dfoot">Sürüm 21 · Bursa için yapıldı</p>
+  </aside>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="shead"><button id="sback" type="button">← Geri</button><h2 id="stitle"></h2></div>
+  <div class="sbody" id="sbody"></div>
+</div>
 <nav class="tabbar" id="tabbar" aria-label="Ana menü"><div class="tabs">
   <button class="tab" type="button" data-tab="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Keşfet</button>
   <button class="tab" type="button" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>Harita</button>
@@ -663,10 +897,10 @@ header { align-items: center; }
     var today = oh.week[day] || [], prev = oh.week[(day + 6) % 7] || [];
     var i;
     for (i = 0; i < prev.length; i++) {
-      if (prev[i][1] > 1440 && m < prev[i][1] - 1440) return { k: 'ok', t: 'Açık · kapanış ' + fmtTime(prev[i][1] - 1440) };
+      if (prev[i][1] > 1440 && m < prev[i][1] - 1440) return { k: 'ok', t: 'Açık · ' + fmtTime(prev[i][0]) + '–' + fmtTime(prev[i][1] - 1440) };
     }
     for (i = 0; i < today.length; i++) {
-      if (m >= today[i][0] && m < today[i][1]) return { k: 'ok', t: 'Açık · kapanış ' + fmtTime(today[i][1]) };
+      if (m >= today[i][0] && m < today[i][1]) return { k: 'ok', t: 'Açık · ' + fmtTime(today[i][0]) + '–' + fmtTime(today[i][1]) };
     }
     for (i = 0; i < today.length; i++) {
       if (today[i][0] > m) return { k: 'closed', t: 'Kapalı · açılış ' + fmtTime(today[i][0]) };
@@ -1225,6 +1459,7 @@ header { align-items: center; }
     window.scrollTo(0, 0);
   }
   function goHome() {
+    state.fromHome = false;
     state.mode = 'home';
     try { if (location.hash !== '' && location.hash !== '#') location.hash = ''; } catch (e) {}
     renderControls();
@@ -1440,7 +1675,7 @@ header { align-items: center; }
     acts.appendChild(c);
   }
   function card(p, n, featured, why, intentKey) {
-    var li = el('li', 'card' + (featured ? ' featured' : ''));
+    var li = el('li', 'card c-' + p.cat + (featured ? ' featured' : ''));
     var tile = el('div', 'tile ' + p.cat);
     tile.innerHTML = ICONS[p.cat];
     li.appendChild(tile);
@@ -1620,12 +1855,13 @@ header { align-items: center; }
   }
   function loadWeather() {
     var now = new Date();
-    if (window.__weatherHourly) { weather = buildWeather(window.__weatherHourly, 8, now); renderMain(); showToast(); return; }
+    if (window.__weatherHourly) { setWeatherX(window.__weatherHourly, now); weather = buildWeather(window.__weatherHourly, 8, now); renderMain(); showToast(); return; }
     var la = pos ? pos.lat : 40.19, lo = pos ? pos.lon : 29.06;
     try {
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + la + '&longitude=' + lo + '&hourly=weather_code,precipitation_probability,wind_speed_10m,temperature_2m&forecast_days=2&timezone=auto')
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + la + '&longitude=' + lo + '&hourly=weather_code,precipitation_probability,wind_speed_10m,temperature_2m&forecast_days=5&timezone=auto')
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          setWeatherX(d.hourly, now);
           weather = buildWeather(d.hourly, now.getHours(), now);
           if (weather) { renderMain(); showToast(); }
         }).catch(function () {});
@@ -1856,10 +2092,442 @@ header { align-items: center; }
     clearTimeout(showToast.tm);
     showToast.tm = setTimeout(function () { t.hidden = true; }, 12000);
   }
+
+  /* Ana sayfa: hava kartı, günün önerisi, hızlı işlemler, kategoriler, bu hafta */
+  var weatherX = null;
+  function wkind(c) {
+    if (c >= 95) return 'storm';
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return 'rain';
+    if (c === 45 || c === 48) return 'fog';
+    if (c <= 1) return 'sun';
+    return 'cloud';
+  }
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function setWeatherX(h, now) {
+    try {
+      var tm = h.time || [], today = ymd(now), by = {}, order = [], cur = null, first = null;
+      for (var i = 0; i < tm.length; i++) {
+        var ds = tm[i].slice(0, 10), hr = +tm[i].slice(11, 13), t = h.temperature_2m[i];
+        if (ds === today) { if (first == null) first = t; if (hr === now.getHours()) cur = t; }
+        if (!by[ds]) { by[ds] = { max: -99, ks: [] }; order.push(ds); }
+        if (t > by[ds].max) by[ds].max = t;
+        by[ds].ks.push(wkind(h.weather_code[i]));
+      }
+      var days = [];
+      order.forEach(function (ds) {
+        if (ds <= today || days.length >= 3) return;
+        var ks = by[ds].ks;
+        function n(k) { return ks.filter(function (x) { return x === k; }).length; }
+        var kind = n('storm') ? 'storm' : n('snow') >= 2 ? 'snow' : n('rain') >= 3 ? 'rain' : n('sun') >= ks.length * 0.6 ? 'sun' : 'cloud';
+        days.push({ lab: DAY_TR[new Date(ds + 'T12:00:00').getDay()], max: Math.round(by[ds].max), kind: kind });
+      });
+      weatherX = { temp: Math.round(cur != null ? cur : (first != null ? first : 0)), days: days };
+    } catch (e) { weatherX = null; }
+  }
+  var HIC = {
+    cal: '<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    map: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
+    moon: '<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/>',
+    tree: '<circle cx="12" cy="9" r="6"/><path d="M12 15v6M9 21h6"/>',
+    cup: '<path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8z"/><path d="M16 9h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/>',
+    fork: '<path d="M7 3v7a2 2 0 0 1-4 0V3M5 3v18M17 21V3c-2.500 1.500-3.500 4-3.500 7.500H17"/>',
+    spark: '<path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/>'
+  };
+  function hicon(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + HIC[name] + '</svg>'; }
+  function quickNear(cats, late) {
+    var list = cats ? [].concat(cats) : null;
+    state.intent = null;
+    CATS.forEach(function (o) { state.cats[o.key] = !list || list.indexOf(o.key) >= 0; });
+    ['open', 'plug', 'wifi', 'quiet', 'group', 'nosmoke', 'pet', 'access', 'bbq'].forEach(function (k) { state[k] = false; });
+    state.late = !!late;
+    state.prices = { 1: false, 2: false, 3: false };
+    state.sort = 'dist';
+    state.minutes = 180;
+    state.custom = false;
+    if (!pos && !busy) findPlaces();
+    state.fromHome = true;
+    setStep(4);
+  }
+  function homeTipData() {
+    var h = new Date().getHours();
+    if (weather && weather.bad) return { ic: 'cup', kick: 'BUGÜN İÇİN', t: 'Hava dışarıya uygun değil', s: 'Kapalı bir kafe ya da restoran iyi olur', go: function () { quickNear(['cafe', 'food']); } };
+    if (weather && weather.kind === 'sun' && h >= 9 && h < 18) return { ic: 'tree', kick: 'BUGÜN İÇİN', t: 'Hava güzel, dışarı çık', s: 'Park ve açık hava yerlerine bak', go: function () { quickNear('park'); } };
+    if (h < 11) return { ic: 'cup', kick: 'BUGÜN İÇİN', t: 'Güne kahveyle başla', s: 'Yakındaki kafeler', go: function () { quickNear('cafe'); } };
+    if (h < 15) return { ic: 'fork', kick: 'BUGÜN İÇİN', t: 'Öğle yemeği vakti', s: 'Yakındaki yemek yerleri', go: function () { quickNear('food'); } };
+    if (h < 19) return { ic: 'cup', kick: 'BUGÜN İÇİN', t: 'Öğleden sonra molası', s: 'Kafe, park ya da aktivite', go: function () { quickNear(); } };
+    return { ic: 'moon', kick: 'BUGÜN İÇİN', t: 'Akşam için bir yer', s: 'Geç saate kadar açık yerler', go: function () { quickNear(null, true); } };
+  }
+  function secHead(title, small, linkText, linkFn) {
+    var d = el('div', 'sech');
+    var l = el('div');
+    l.appendChild(el('h3', null, title));
+    if (small) l.appendChild(el('div', 'sm', small));
+    d.appendChild(l);
+    if (linkText) { var b = el('button', null, linkText); b.type = 'button'; b.addEventListener('click', linkFn); d.appendChild(b); }
+    return d;
+  }
+  /* menü, ayarlar, bildirimler, değerlendirme, yardım */
+  var SETKEY = 'around-settings-v1', NREAD = 'around-notif-read-v1', FBKEY = 'around-feedback-v1';
+  var FEEDBACK_EMAIL = '';
+  var APP_URL = 'https://ayferrtr-svg.github.io/around-/';
+  var settings = { theme: 'auto', text: 'n', calm: false, nEvents: true, nNews: true };
+  try { var sv = JSON.parse(localStorage.getItem(SETKEY) || '{}'); for (var sk in sv) settings[sk] = sv[sk]; } catch (e) {}
+  function saveSettings() { try { localStorage.setItem(SETKEY, JSON.stringify(settings)); } catch (e) {} }
+  function applySettings() {
+    var root = document.documentElement;
+    var dark = settings.theme === 'dark' || (settings.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (settings.text === 'l' || settings.text === 'xl') root.setAttribute('data-text', settings.text); else root.removeAttribute('data-text');
+    root.classList.toggle('calm', !!settings.calm);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', dark ? '#1C1411' : '#EBCDBA');
+  }
+  applySettings();
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (settings.theme === 'auto') applySettings(); }); } catch (e) {}
+
+  var MI = {
+    bell: '<svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z"/><path d="M10 21h4"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.800 6.800 19.600l1-5.800L3.500 9.700l5.900-.8z"/></svg>',
+    share: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.200 10.800l7.600-3.600M8.200 13.200l7.600 3.600"/></svg>',
+    help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500h.01"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+    spark: '<svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>'
+  };
+  var NEWS = [
+    { id: 'n21-menu', d: '19 Aralık', t: 'Menü, ayarlar ve koyu tema', s: 'Sol üstteki üç çizgiden bildirimler, ayarlar, yardım ve değerlendirmeye ulaşabilirsin. Ayarlardan koyu temayı seçebilirsin.' },
+    { id: 'n20-search', d: '19 Aralık', t: 'Mekan arama geldi', s: 'Ana sayfadaki kutuya mekanın adını yaz. Aynı adlı yerler en yakından başlayarak sıralanır.' },
+    { id: 'n20-design', d: '19 Aralık', t: 'Yeni tasarım', s: 'Bursa çinisinden esinlenen renkler, yeni kartlar ve yüzen alt menü.' },
+    { id: 'n20-hours', d: '19 Aralık', t: 'Çalışma saatleri', s: 'Saati bilinen mekanlarda açılış ve kapanış saati birlikte görünür.' }
+  ];
+  function readIds() { try { return JSON.parse(localStorage.getItem(NREAD) || '[]'); } catch (e) { return []; } }
+  function weekEvents() {
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), end = new Date(today.getTime() + 7 * 86400000), n = 0;
+    ((cityData && cityData.events) || []).forEach(function (e) { var t = (e.date || '').split('-'), d = new Date(+t[0], (+t[1] || 1) - 1, +t[2] || 1); if (d >= today && d < end) n++; });
+    return { n: n, key: Math.floor(today.getTime() / (7 * 86400000)) };
+  }
+  function notifItems() {
+    var out = [], we = weekEvents();
+    if (settings.nEvents && we.n > 0) out.push({ id: 'ev-' + we.key + '-' + we.n, ev: true, d: 'Bu hafta', t: 'Bursa\u2019da ' + we.n + ' etkinlik var', s: 'Tiyatro, konser ve sergileri Bu hafta sekmesinde bul.' });
+    if (settings.nNews) NEWS.forEach(function (n) { out.push(n); });
+    return out;
+  }
+  function unreadCount() { var r = readIds(); return notifItems().filter(function (n) { return r.indexOf(n.id) < 0; }).length; }
+  function refreshBadge() { var n = unreadCount(); $('menuDot').hidden = n === 0; var b = document.getElementById('dbadge'); if (b) { b.hidden = n === 0; b.textContent = String(n); } }
+
+  var lastFocus = null;
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    var list = $('dlist'); list.textContent = '';
+    var rows = [
+      ['bell', 'Bildirimler', 'Yenilikler ve etkinlik haberleri', function () { openSheet('Bildirimler', buildNotifs); }, true],
+      ['heart', 'Kaydettiklerim', 'Gitmek istediklerin, gittiklerin', function () { closeDrawer(); setTab('mine'); }],
+      ['gear', 'Ayarlar', 'Tema, yazı boyutu, bildirimler', function () { openSheet('Ayarlar', buildSettings); }],
+      '-',
+      ['star', 'Bizi değerlendir', 'Görüşünü, hatayı ya da mekan önerini yaz', function () { openSheet('Bizi değerlendir', buildRate); }],
+      ['share', 'Uygulamayı paylaş', 'Arkadaşına bağlantıyı gönder', function () { openSheet('Uygulamayı paylaş', buildShare); }],
+      '-',
+      ['help', 'Yardım ve destek', 'Sık sorulanlar, bize ulaş', function () { openSheet('Yardım ve destek', buildHelp); }],
+      ['info', 'Hakkında ve gizlilik', 'Veriler nereden geliyor, neler saklanıyor', function () { openSheet('Hakkında ve gizlilik', buildAbout); }]
+    ];
+    rows.forEach(function (r) {
+      if (r === '-') { list.appendChild(el('div', 'dsep')); return; }
+      var b = el('button', 'ditem'); b.type = 'button';
+      var i = el('span', 'di'); i.innerHTML = MI[r[0]]; b.appendChild(i);
+      var t = el('span', 'dt'); t.appendChild(el('span', null, r[1])); t.appendChild(el('small', null, r[2])); b.appendChild(t);
+      if (r[4]) { var bd = el('span', 'bd'); bd.id = 'dbadge'; b.appendChild(bd); }
+      b.addEventListener('click', r[3]);
+      list.appendChild(b);
+    });
+    refreshBadge();
+    $('drawer').hidden = false;
+    $('dclose').focus();
+  }
+  function closeDrawer() { $('drawer').hidden = true; if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } }
+  function openSheet(title, build) {
+    $('drawer').hidden = true;
+    $('stitle').textContent = title;
+    var b = $('sbody'); b.textContent = '';
+    build(b);
+    var s = $('sheet'); s.hidden = false; s.scrollTop = 0;
+    $('sback').focus();
+  }
+  function closeSheet() { $('sheet').hidden = true; openDrawer(); refreshBadge(); }
+  function segmented(opts, cur, on) {
+    var seg = el('div', 'seg'); seg.setAttribute('role', 'group');
+    opts.forEach(function (o) {
+      var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('aria-pressed', o[0] === cur ? 'true' : 'false');
+      b.addEventListener('click', function () { on(o[0]); seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); });
+      seg.appendChild(b);
+    });
+    return seg;
+  }
+  function switchRow(title, sub, on, set) {
+    var r = el('div', 'srow'), t = el('span', 'st'); t.appendChild(el('span', null, title)); if (sub) t.appendChild(el('small', null, sub)); r.appendChild(t);
+    var s = el('button', 'sw'); s.type = 'button'; s.setAttribute('role', 'switch'); s.setAttribute('aria-checked', on ? 'true' : 'false'); s.setAttribute('aria-label', title);
+    s.addEventListener('click', function () { var v = s.getAttribute('aria-checked') !== 'true'; s.setAttribute('aria-checked', v ? 'true' : 'false'); set(v); });
+    r.appendChild(s); return r;
+  }
+  function buildNotifs(b) {
+    var items = notifItems(), r = readIds();
+    if (!items.length) { var g = el('div', 'sgroup'); g.appendChild(el('h3', null, 'Şimdilik bildirim yok')); g.appendChild(el('p', null, 'Yeni bir özellik ya da etkinlik olduğunda burada görünür. Hangi bildirimleri görmek istediğini Ayarlar\u2019dan seçebilirsin.')); b.appendChild(g); return; }
+    items.forEach(function (n) {
+      var c = el('div', 'nitem' + (n.ev ? ' go' : ''));
+      var i = el('span', 'di'); i.innerHTML = n.ev ? MI.cal : MI.spark; c.appendChild(i);
+      var tx = el('div'); var h = el('b', null, n.t);
+      if (r.indexOf(n.id) < 0) h.appendChild(el('span', 'new', 'Yeni'));
+      tx.appendChild(h); tx.appendChild(el('div', 'nm', n.s)); tx.appendChild(el('div', 'nd', n.d)); c.appendChild(tx);
+      if (n.ev) c.addEventListener('click', function () { $('sheet').hidden = true; setTab('events'); });
+      b.appendChild(c);
+    });
+    try { localStorage.setItem(NREAD, JSON.stringify(readIds().concat(items.map(function (n) { return n.id; })))); } catch (e) {}
+    refreshBadge();
+  }
+  function buildSettings(b) {
+    var g1 = el('div', 'sgroup'); g1.appendChild(el('h3', null, 'Görünüm')); g1.appendChild(el('p', null, 'Otomatik seçersen telefonunun ayarını izler.'));
+    g1.appendChild(segmented([['light', 'Açık'], ['dark', 'Koyu'], ['auto', 'Otomatik']], settings.theme, function (v) { settings.theme = v; saveSettings(); applySettings(); }));
+    g1.appendChild(el('h3', null, 'Yazı boyutu'));
+    g1.appendChild(segmented([['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']], settings.text, function (v) { settings.text = v; saveSettings(); applySettings(); }));
+    g1.appendChild(switchRow('Hareketi azalt', 'Animasyonlar ve geçişler kapanır', settings.calm, function (v) { settings.calm = v; saveSettings(); applySettings(); }));
+    b.appendChild(g1);
+    var g2 = el('div', 'sgroup'); g2.appendChild(el('h3', null, 'Bildirimler'));
+    g2.appendChild(switchRow('Yeni etkinlikler', 'Bu hafta Bursa\u2019da neler var', settings.nEvents, function (v) { settings.nEvents = v; saveSettings(); refreshBadge(); }));
+    g2.appendChild(switchRow('Yenilikler', 'Uygulamaya eklenen özellikler', settings.nNews, function (v) { settings.nNews = v; saveSettings(); refreshBadge(); }));
+    g2.appendChild(el('p', null, 'Bildirimler uygulamanın içinde görünür. Telefona bildirim göndermiyoruz.'));
+    b.appendChild(g2);
+    var g3 = el('div', 'sgroup'); g3.appendChild(el('h3', null, 'Verilerim')); g3.appendChild(el('p', null, 'Kaydettiklerin, yorumların ve ayarların sadece bu cihazda durur.'));
+    var del = el('button', 'sbtn alt', 'Kaydettiklerimi ve yorumlarımı sil'); del.type = 'button';
+    del.addEventListener('click', function () {
+      if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'Emin misin? Silmek için tekrar dokun'; return; }
+      ['around-saved-v1', 'around-reviews-v1', 'around-local-v1', FBKEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      del.textContent = 'Silindi. Sayfa yenileniyor…'; setTimeout(function () { location.reload(); }, 700);
+    });
+    g3.appendChild(del); b.appendChild(g3);
+  }
+  function buildRate(b) {
+    var kind = 'Genel görüş', stars = 0, g = el('div', 'sgroup');
+    g.appendChild(el('h3', null, 'Around\u2019u nasıl buldun?'));
+    var st = el('div', 'stars'); st.setAttribute('role', 'radiogroup'); st.setAttribute('aria-label', 'Puan');
+    var sb = [];
+    for (var i = 1; i <= 5; i++) (function (n) {
+      var x = el('button', null, '\u2605'); x.type = 'button'; x.setAttribute('role', 'radio'); x.setAttribute('aria-checked', 'false'); x.setAttribute('aria-label', n + ' yıldız');
+      x.addEventListener('click', function () { stars = n; sb.forEach(function (y, j) { y.classList.toggle('on', j < n); y.setAttribute('aria-checked', j === n - 1 ? 'true' : 'false'); }); upd(); });
+      sb.push(x); st.appendChild(x);
+    })(i);
+    g.appendChild(st);
+    g.appendChild(segmented([['Genel görüş', 'Görüş'], ['Hata bildir', 'Hata'], ['Mekan öner', 'Mekan'], ['Soru', 'Soru']], kind, function (v) { kind = v; ph(); }));
+    var ta = el('textarea'); ta.setAttribute('aria-label', 'Mesajın'); g.appendChild(ta);
+    function ph() { ta.placeholder = kind === 'Hata bildir' ? 'Neyi yaparken ne oldu? Hangi mekan ya da ekran?' : kind === 'Mekan öner' ? 'Mekanın adı, ilçesi ve neden eklensin?' : kind === 'Soru' ? 'Sorunu yaz' : 'Neyi beğendin, neyi değiştirelim?'; }
+    ph();
+    var send = el('button', 'sbtn', 'Gönder'); send.type = 'button'; send.disabled = true;
+    function upd() { send.disabled = !(stars > 0 || ta.value.trim()); }
+    ta.addEventListener('input', upd);
+    send.addEventListener('click', function () {
+      var rec = { stars: stars, kind: kind, text: ta.value.trim(), at: new Date().toISOString() };
+      try { var a = JSON.parse(localStorage.getItem(FBKEY) || '[]'); a.push(rec); localStorage.setItem(FBKEY, JSON.stringify(a)); } catch (e) {}
+      b.textContent = '';
+      var t = el('div', 'sgroup'); t.appendChild(el('h3', null, 'Teşekkürler!')); t.appendChild(el('p', null, 'Mesajın alındı.'));
+      if (FEEDBACK_EMAIL) {
+        var a2 = el('a', 'sbtn', 'E-posta ile de gönder'); a2.style.textAlign = 'center'; a2.style.textDecoration = 'none';
+        a2.href = 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent('Around: ' + rec.kind) + '&body=' + encodeURIComponent((rec.stars ? rec.stars + '/5\n' : '') + rec.text);
+        t.appendChild(a2);
+      }
+      var back = el('button', 'sbtn alt', 'Menüye dön'); back.type = 'button'; back.addEventListener('click', closeSheet); t.appendChild(back); b.appendChild(t);
+    });
+    g.appendChild(send); b.appendChild(g);
+  }
+  function buildShare(b) {
+    var g = el('div', 'sgroup'); g.appendChild(el('h3', null, 'Arkadaşına gönder')); g.appendChild(el('p', null, 'Bağlantıyı aç, tarayıcıdan ana ekrana ekleyince uygulama gibi kullanılır.'));
+    var lb = el('div', 'linkbox'), inp = el('input'); inp.value = APP_URL; inp.readOnly = true; inp.setAttribute('aria-label', 'Uygulama bağlantısı');
+    var cp = el('button', 'sbtn', 'Kopyala'); cp.type = 'button';
+    cp.addEventListener('click', function () {
+      inp.select();
+      var done = function () { cp.textContent = 'Kopyalandı'; };
+      try { navigator.clipboard.writeText(APP_URL).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) { cp.textContent = 'Elle kopyala'; } }); } catch (e) { cp.textContent = 'Elle kopyala'; }
+    });
+    lb.appendChild(inp); lb.appendChild(cp); g.appendChild(lb);
+    if (navigator.share) { var sh = el('button', 'sbtn alt', 'Paylaş…'); sh.type = 'button'; sh.addEventListener('click', function () { try { navigator.share({ title: 'Around', text: 'Bursa\u2019da kafe, yemek, park ve aktivite bulmak için Around\u2019a bak.', url: APP_URL }).catch(function () {}); } catch (e) {} }); g.appendChild(sh); }
+    b.appendChild(g);
+  }
+  function buildHelp(b) {
+    var g = el('div', 'sgroup faq'); g.appendChild(el('h3', null, 'Sık sorulanlar'));
+    [
+      ['Yakındaki yerleri nasıl buluyor?', 'Konumunu kullanarak çevrendeki kafe, yemek yeri, park ve aktiviteleri listeler. Ana sayfada "Yakınımda ne var?" ya da kategori kartlarına dokunman yeterli.'],
+      ['Konum izni vermezsem ne olur?', 'Mekan aramayı ve kayıtlı mekanları yine kullanabilirsin ama uzaklıklar ve "en yakın" sıralaması görünmez.'],
+      ['Neden bazı mekanlarda "Saat bilgisi yok" yazıyor?', 'Çalışma saatlerini haritalardan ve kayıtlardan alıyoruz. Bilgisi girilmemiş yerde saat uydurmuyoruz. Yol tarifine dokunup haritadan bakabilirsin.'],
+      ['Kaydettiklerim nerede duruyor?', 'Sadece bu cihazda. Tarayıcı verisini silersen ya da başka telefona geçersen görünmez.'],
+      ['Eksik ya da yanlış bir mekan gördüm', 'Menüden "Bizi değerlendir"e gir, "Hata" ya da "Mekan" seçip yaz.'],
+      ['Etkinlikler nereden geliyor?', 'Belediyelerin ve kültür merkezlerinin duyurularından toplanıyor, tarihi ve yeri doğrulanmayan etkinlik eklenmiyor.']
+    ].forEach(function (q) { var d = el('details'); d.appendChild(el('summary', null, q[0])); d.appendChild(el('p', null, q[1])); g.appendChild(d); });
+    b.appendChild(g);
+    var c = el('div', 'sgroup'); c.appendChild(el('h3', null, 'Cevap bulamadın mı?')); c.appendChild(el('p', null, 'Sorunu yaz, bakalım.'));
+    var bt = el('button', 'sbtn', 'Bize ulaş'); bt.type = 'button'; bt.addEventListener('click', function () { openSheet('Bizi değerlendir', buildRate); }); c.appendChild(bt); b.appendChild(c);
+  }
+  function buildAbout(b) {
+    var g = el('div', 'sgroup'); g.appendChild(el('h3', null, 'Around nedir?')); g.appendChild(el('p', null, 'Bursa\u2019da kafe, yemek yeri, park ve aktiviteyi hava durumuna ve ihtiyacına göre seçmene yardım eder. Sürüm 21.')); b.appendChild(g);
+    var d = el('div', 'sgroup'); d.appendChild(el('h3', null, 'Veriler nereden geliyor?'));
+    d.appendChild(el('p', null, 'Mekan bilgileri OpenStreetMap katkıcılarından (ODbL lisansı), hava durumu Open-Meteo\u2019dan, etkinlikler belediye ve kültür merkezi duyurularından gelir.')); b.appendChild(d);
+    var p = el('div', 'sgroup'); p.appendChild(el('h3', null, 'Gizlilik'));
+    p.appendChild(el('p', null, 'Hesap açmazsın. Kaydettiklerin, yorumların ve ayarların sadece cihazında durur. Konumun yakın yerleri ve hava durumunu sorgulamak için OpenStreetMap (Overpass) ve Open-Meteo\u2019ya gönderilir. Around bunu kaydetmez.')); b.appendChild(p);
+  }
+  $('menuBtn').addEventListener('click', openDrawer);
+  $('dclose').addEventListener('click', closeDrawer);
+  $('dscrim').addEventListener('click', closeDrawer);
+  $('sback').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('sheet').hidden) closeSheet(); else if (!$('drawer').hidden) closeDrawer(); } });
+  refreshBadge();
+  /* mekan arama */
+  function fold(s) {
+    return String(s || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+  function searchPlaces(q) {
+    var f = fold(q);
+    if (f.length < 2) return null;
+    var seen = {}, out = [];
+    curatedPlaces.concat(places).forEach(function (p) {
+      var n = fold(p.name);
+      if (!n || n.indexOf(f) < 0) return;
+      var key = n + '|' + (p.lat != null ? p.lat.toFixed(3) + p.lon.toFixed(3) : p.id);
+      if (seen[key]) return;
+      seen[key] = 1;
+      var rank = n.indexOf(f) === 0 ? 0 : (n.indexOf(' ' + f) >= 0 ? 1 : 2);
+      out.push({ p: p, r: rank });
+    });
+    out.sort(function (a, b) { return ((a.p.dist == null ? 1e9 : a.p.dist) - (b.p.dist == null ? 1e9 : b.p.dist)) || (a.r - b.r) || a.p.name.length - b.p.name.length; });
+    /* tam ad yazıldıysa (şube eklentisiyle birlikte) yalnızca o adlı yerler, en yakından başlayarak */
+    var exact = out.filter(function (x) {
+      var n = fold(x.p.name);
+      return n === f || n.indexOf(f + ' - ') === 0 || n.indexOf(f + ' (') === 0 || n.indexOf(f + ',') === 0;
+    });
+    if (exact.length) out = exact;
+    return out.map(function (x) { return x.p; });
+  }
+  function renderSearch() {
+    var inp = $('srchIn'), box = $('srchRes'), x = $('srchX');
+    x.hidden = !inp.value;
+    var list = searchPlaces(inp.value);
+    box.textContent = '';
+    if (list === null) { box.hidden = true; return; }
+    box.hidden = false;
+    if (!list.length) { box.appendChild(el('li', 'none', 'Bu isimde mekan bulunamadı. Yazılışını değiştirip dene ya da Harita sekmesine bak.')); return; }
+    box.appendChild(el('li', 'none', list.length + ' mekan bulundu · en yakından başlıyor'));
+    list.forEach(function (p) {
+      var li = el('li'), b = el('button'); b.type = 'button';
+      var t = el('span', 'tile ' + p.cat); t.innerHTML = ICONS[p.cat]; b.appendChild(t);
+      var sn = el('span', 'sn'); sn.appendChild(el('b', null, p.name));
+      sn.appendChild(el('span', 'sm', CAT_LABEL[p.cat] + (p.district ? ' · ' + p.district : '') + (p.dist != null ? ' · ' + fmtDist(p.dist) : '')));
+      b.appendChild(sn);
+      b.addEventListener('click', function () { openDetail(p.id); });
+      li.appendChild(b); box.appendChild(li);
+    });
+  }
+  $('srchIn').addEventListener('input', renderSearch);
+  $('srchIn').addEventListener('search', renderSearch);
+  $('srchX').addEventListener('click', function () { $('srchIn').value = ''; renderSearch(); $('srchIn').focus(); });
+  function renderHome() {
+    refreshBadge();
+    /* hava kartı */
+    var wx = $('homeWx'); wx.textContent = '';
+    if (weather) {
+      var c = el('div', 'hx');
+      var nd = new Date();
+      c.appendChild(el('div', 'where', 'Bursa · ' + ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'][nd.getDay()] + ', ' + nd.getDate() + ' ' + ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][nd.getMonth()]));
+      var top = el('div', 'top');
+      var ic = el('span', 'ico'); ic.innerHTML = weather.icon; top.appendChild(ic);
+      if (weatherX) top.appendChild(el('span', 'temp', weatherX.temp + '°'));
+      var tx = el('div', 'txt'); tx.appendChild(el('span', 'tt', weather.title)); tx.appendChild(el('span', 'ss', weather.sub));
+      top.appendChild(tx); c.appendChild(top);
+      if (weatherX && weatherX.days.length) {
+        var dr = el('div', 'days');
+        weatherX.days.forEach(function (d) {
+          var x = el('div', 'day'); x.appendChild(el('span', null, d.lab));
+          var i2 = el('span'); i2.innerHTML = WI[d.kind]; x.appendChild(i2);
+          x.appendChild(el('span', null, d.max + '°'));
+          dr.appendChild(x);
+        });
+        c.appendChild(dr);
+      }
+      wx.appendChild(c); wx.hidden = false;
+    } else wx.hidden = true;
+    /* günün önerisi */
+    var tp = $('homeTip'); tp.textContent = '';
+    var td = homeTipData();
+    var tb = el('button', 'tip'); tb.type = 'button';
+    var ti = el('span', 'ic'); ti.innerHTML = hicon(td.ic); tb.appendChild(ti);
+    var tt = el('span', 'tx'); tt.appendChild(el('span', 'kick', td.kick)); tt.appendChild(el('b', null, td.t)); tt.appendChild(el('span', 'sub', td.s));
+    tb.appendChild(tt); tb.appendChild(el('span', 'ch', '›'));
+    tb.addEventListener('click', td.go);
+    tp.appendChild(tb); tp.hidden = false;
+    /* hızlı işlemler */
+    var q = $('homeQuick'); q.textContent = '';
+    q.appendChild(secHead('Hızlı işlemler'));
+    var row = el('div', 'qrow');
+    [['cal', 'Bu hafta', function () { setTab('events'); }],
+     ['moon', 'Geç saate kadar açık', function () { quickNear(null, true); }],
+     ['tree', 'Parklar', function () { quickNear('park'); }],
+     ['heart', 'Kaydettiklerim', function () { setTab('mine'); }],
+     ['map', 'Harita', function () { setTab('map'); }]].forEach(function (a) {
+      var b = el('button', 'qtile'); b.type = 'button';
+      var i = el('span'); i.innerHTML = hicon(a[0]); b.appendChild(i);
+      b.appendChild(el('span', null, a[1]));
+      b.addEventListener('click', a[2]);
+      row.appendChild(b);
+    });
+    q.appendChild(row);
+    /* kategoriler */
+    var cg = $('homeCats'); cg.textContent = '';
+    if (curatedPlaces.length) {
+      var cnt = { cafe: 0, food: 0, park: 0, activity: 0 };
+      curatedPlaces.forEach(function (p) { if (cnt[p.cat] != null) cnt[p.cat]++; });
+      cg.appendChild(secHead('Bursa’da neler var?', curatedPlaces.length + ' mekan kayıtlı'));
+      var grid = el('div', 'cgrid');
+      [['cafe', 'Kafe'], ['food', 'Yemek'], ['park', 'Park'], ['activity', 'Aktivite']].forEach(function (k) {
+        var b = el('button', 'ccard'); b.type = 'button';
+        var t = el('div', 'tile ' + k[0]); t.innerHTML = ICONS[k[0]]; b.appendChild(t);
+        var n = el('div', 'cn'); n.appendChild(el('b', null, k[1])); n.appendChild(el('span', null, cnt[k[0]] + ' yer'));
+        b.appendChild(n);
+        b.addEventListener('click', function () { quickNear(k[0]); });
+        grid.appendChild(b);
+      });
+      cg.appendChild(grid);
+      cg.hidden = false;
+    } else cg.hidden = true;
+    /* bu hafta */
+    var ev = $('homeEvents'); ev.textContent = '';
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), end = new Date(today.getTime() + 7 * 86400000);
+    var list = (cityData.events || []).map(function (e) {
+      var t = (e.date || '').split('-');
+      return { e: e, d: new Date(+t[0], (+t[1] || 1) - 1, +t[2] || 1) };
+    }).filter(function (x) { return x.d >= today && x.d < end; }).sort(function (a, b) { return (a.d - b.d) || String(a.e.time || '').localeCompare(String(b.e.time || '')); });
+    ev.appendChild(secHead('Bu hafta', list.length ? list.length + ' etkinlik' : '', 'Tümü', function () { setTab('events'); }));
+    var er = el('div', 'evrow');
+    if (!list.length) {
+      var nc = el('div', 'evc none');
+      nc.appendChild(el('b', null, 'Bu hafta için etkinlik eklenmemiş'));
+      nc.appendChild(el('div', 'meta', 'Kafeler yakında etkinliğini buradan duyurabilecek.'));
+      er.appendChild(nc);
+    } else {
+      list.slice(0, 8).forEach(function (x) {
+        var pl = x.e.place ? placeById('c-' + x.e.place) : null;
+        var b = el('button', 'evc'); b.type = 'button';
+        var r = el('div', 'row'); r.appendChild(el('span', 'pill mid', dayLabel(x.d, today).split(' · ')[0] + (x.e.time ? ' · ' + x.e.time : ''))); b.appendChild(r);
+        b.appendChild(el('b', null, x.e.title));
+        b.appendChild(el('div', 'meta', (pl ? pl.name : (x.e.venue || '')) + (pl && pl.district ? ' · ' + pl.district : '')));
+        b.addEventListener('click', function () { if (pl) openDetail(pl.id); else setTab('events'); });
+        er.appendChild(b);
+      });
+    }
+    ev.appendChild(er);
+  }
   function renderMain() {
     var tab = state.tab;
     var explore = tab === 'explore';
     $('home').hidden = !(explore && state.mode === 'home');
+    if (explore && state.mode === 'home') renderHome();
     $('exploreTop').hidden = !(explore && state.mode === 'near');
     $('recTop').hidden = !(explore && state.mode === 'rec');
     $('meetTop').hidden = !(explore && state.mode === 'meet');
@@ -1876,7 +2544,7 @@ header { align-items: center; }
     }
     $('eventsTop').hidden = tab !== 'events';
     var wb = $('weather');
-    if (weather) { wb.hidden = false; wb.innerHTML = weather.icon; wb.appendChild(document.createTextNode(weather.title)); } else wb.hidden = true;
+    if (weather && !(explore && state.mode === 'home')) { wb.hidden = false; wb.innerHTML = weather.icon; wb.appendChild(document.createTextNode(weather.title)); } else wb.hidden = true;
     if (tab === 'events') {
       $('foot').hidden = true; $('list').textContent = ''; $('count').textContent = ''; $('moreBtn').hidden = true;
       renderEvents();
@@ -2352,7 +3020,7 @@ header { align-items: center; }
   $('rback4').addEventListener('click', function () { setRStep(3); });
   $('recMore').addEventListener('click', function () { state.rec.offset += 5; state.rec.list = null; renderRec(); });
   $('back2').addEventListener('click', function () { setStep(1); });
-  $('back4').addEventListener('click', function () { setStep(3); });
+  $('back4').addEventListener('click', function () { if (state.fromHome) { state.fromHome = false; goHome(); } else { setStep(3); } });
   $('backMap').addEventListener('click', function () { setTab('explore'); });
   $('backEvents').addEventListener('click', function () { setTab('explore'); });
   $('backMine').addEventListener('click', function () { setTab('explore'); });
@@ -2360,7 +3028,7 @@ header { align-items: center; }
   $('next2').addEventListener('click', function () { setStep(3); });
   $('next3').addEventListener('click', function () {
     if (!pos && !busy) findPlaces();
-    setStep(4);
+    state.fromHome = false; setStep(4);
   });
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
