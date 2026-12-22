@@ -560,7 +560,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
       </div>
       <div class="srch" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="srchIn" type="search" placeholder="Mekan ara, adını yaz" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Mekan ara">
+        <input id="srchIn" type="search" placeholder="Mekan ya da semt ara: görükle kafe" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Mekan ara">
         <button id="srchX" type="button" aria-label="Aramayı temizle" hidden>×</button>
       </div>
       <ul class="srchres" id="srchRes" hidden></ul>
@@ -598,7 +598,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
         </div>
         <div class="intents" id="intentCards"></div>
         <div class="near" id="near"></div>
-        <p class="foot" style="text-align:center">Sürüm 21 · 19 Aralık</p>
+        <p class="foot" style="text-align:center">Sürüm 22 · 22 Aralık</p>
       </section>
 
       <section class="view" id="step2" hidden>
@@ -708,7 +708,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
   <aside class="dpanel" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="dhead"><b>Around</b><button id="dclose" type="button" aria-label="Menüyü kapat">×</button></div>
     <div id="dlist"></div>
-    <p class="dfoot">Sürüm 21 · Bursa için yapıldı</p>
+    <p class="dfoot">Sürüm 22 · Bursa için yapıldı</p>
   </aside>
 </div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
@@ -2384,11 +2384,93 @@ html[data-theme="dark"] .toast { background: var(--surface); }
   function fold(s) {
     return String(s || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/[\u0300-\u036f]/g, '').trim();
   }
+  /* semt + tür araması: "görükle kafe", "özlüce yemek" */
+  var SEMTS = [
+    { n: ['gorukle'], lab: 'Görükle', lat: 40.2280, lon: 28.8450, r: 2200 },
+    { n: ['ozluce'], lab: 'Özlüce', lat: 40.2360, lon: 28.9080, r: 1800 },
+    { n: ['ataevler', 'ata evler'], lab: 'Ataevler', lat: 40.2208, lon: 28.9686, r: 1500 },
+    { n: ['fethiye'], lab: 'Fethiye', lat: 40.2289, lon: 28.9746, r: 1200 },
+    { n: ['cekirge'], lab: 'Çekirge', lat: 40.2015, lon: 29.0238, r: 2000 },
+    { n: ['heykel', 'merkez', 'sehir merkezi'], lab: 'Merkez (Heykel)', lat: 40.1826, lon: 29.0675, r: 1500 },
+    { n: ['sehrekustu'], lab: 'Şehreküstü', lat: 40.1852, lon: 29.0604, r: 900 },
+    { n: ['fsm', 'fatih sultan mehmet'], lab: 'FSM (Fatih Sultan Mehmet)', lat: 40.2227, lon: 28.9790, r: 1300, byName: true }
+  ];
+  var DISTRICTS = ['nilufer', 'osmangazi', 'yildirim', 'inegol', 'mudanya', 'karacabey', 'gemlik', 'iznik', 'gursu', 'kestel', 'orhangazi', 'yenisehir', 'orhaneli', 'mustafakemalpasa'];
+  var CATWORDS = {
+    cafe: ['kafe', 'kafeler', 'cafe', 'cafeler', 'kahve', 'kahveci', 'kahvalti'],
+    food: ['yemek', 'restoran', 'restorant', 'restoranlar', 'lokanta', 'yiyecek', 'restaurant'],
+    park: ['park', 'parklar'],
+    activity: ['aktivite', 'aktiviteler', 'eglence']
+  };
+  var FILLER = ['nde', 'nda', 'ndeki', 'ndaki', 'nden', 'ndan', 'de', 'da', 'te', 'ta', 'deki', 'daki', 'teki', 'taki', 'den', 'dan', 'ten', 'tan', 'nin', 'nun', 'in', 'un', 'ki', 'civari', 'cevresi', 'yakini', 'yakininda', 'mekan', 'mekanlar', 'yerler', 'yer', 'en', 've', 'icin', 'bolgesi', 'semti', 'mahallesi', 'mah'];
+  function catOf(t) { for (var c in CATWORDS) if (CATWORDS[c].indexOf(t) >= 0) return c; return null; }
+  function parseGeoQuery(f) {
+    var toks = f.replace(/['\u2019`]/g, ' ').split(/\s+/).filter(Boolean);
+    var semt = null, dist = null, cat = null, rest = [], i = 0;
+    /* iki sözcüklü adlar: "ata evler", "şehir merkezi" */
+    var joined = toks.join(' ');
+    for (var s = 0; s < SEMTS.length && !semt; s++) {
+      for (var k = 0; k < SEMTS[s].n.length && !semt; k++) {
+        var nm = SEMTS[s].n[k];
+        var idx = joined.indexOf(nm);
+        if (idx === 0 || (idx > 0 && joined.charAt(idx - 1) === ' ')) {
+          var after = joined.slice(idx + nm.length);
+          var m = /^([a-z]*)(\s|$)/.exec(after);
+          if (m && (m[1] === '' || FILLER.indexOf(m[1]) >= 0 || (nm.length >= 5 && m[1].length <= 4))) {
+            semt = SEMTS[s]; joined = (joined.slice(0, idx) + ' ' + after.slice(m[1].length)).trim(); break;
+          }
+        }
+      }
+    }
+    toks = joined.split(/\s+/).filter(Boolean);
+    toks.forEach(function (t) {
+      if (!dist) for (var d = 0; d < DISTRICTS.length; d++) {
+        if (t === DISTRICTS[d] || (t.indexOf(DISTRICTS[d]) === 0 && FILLER.indexOf(t.slice(DISTRICTS[d].length)) >= 0)) { dist = DISTRICTS[d]; return; }
+      }
+      var c = catOf(t);
+      if (c && !cat) { cat = c; return; }
+      if (FILLER.indexOf(t) >= 0) return;
+      rest.push(t);
+    });
+    return { semt: semt, dist: dist, cat: cat, rest: rest };
+  }
   function searchPlaces(q) {
     var f = fold(q);
     if (f.length < 2) return null;
+    var all = curatedPlaces.concat(places);
+    var g = parseGeoQuery(f);
+    var geo = g.semt || g.dist;
+    var onlyCat = !geo && g.cat && !g.rest.length;
+    if (geo || onlyCat) {
+      var seenG = {}, res = [];
+      all.forEach(function (p) {
+        if (g.cat && p.cat !== g.cat) return;
+        if (p.lat == null && !g.dist) return;
+        var d0 = null;
+        if (g.semt) {
+          if (p.lat == null) return;
+          d0 = haversine(g.semt.lat, g.semt.lon, p.lat, p.lon);
+          if (d0 > g.semt.r && fold(p.area).indexOf(g.semt.n[0]) < 0 && !(g.semt.byName && fold(p.name).indexOf(g.semt.n[0]) >= 0)) return;
+        } else if (g.dist) {
+          if (fold(p.district) !== g.dist) return;
+        }
+        var n = fold(p.name);
+        for (var i = 0; i < g.rest.length; i++) if (n.indexOf(g.rest[i]) < 0) return;
+        var key = n + '|' + (p.lat != null ? p.lat.toFixed(3) + p.lon.toFixed(3) : p.id);
+        if (seenG[key]) return; seenG[key] = 1;
+        res.push({ p: p, d0: d0 });
+      });
+      res.sort(function (a, b) {
+        var da = a.p.dist != null ? a.p.dist : (a.d0 != null ? a.d0 : 1e9), db = b.p.dist != null ? b.p.dist : (b.d0 != null ? b.d0 : 1e9);
+        return da - db;
+      });
+      var out2 = res.map(function (x) { return x.p; });
+      var where = g.semt ? g.semt.lab : (g.dist ? (DISTRICTS.indexOf(g.dist) >= 0 ? places_distLabel(g.dist, all) : g.dist) : '');
+      out2.geo = { where: where, cat: g.cat ? CAT_LABEL[g.cat] : '', name: g.rest.join(' ') };
+      return out2;
+    }
     var seen = {}, out = [];
-    curatedPlaces.concat(places).forEach(function (p) {
+    all.forEach(function (p) {
       var n = fold(p.name);
       if (!n || n.indexOf(f) < 0) return;
       var key = n + '|' + (p.lat != null ? p.lat.toFixed(3) + p.lon.toFixed(3) : p.id);
@@ -2406,6 +2488,10 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     if (exact.length) out = exact;
     return out.map(function (x) { return x.p; });
   }
+  function places_distLabel(key, all) {
+    for (var i = 0; i < all.length; i++) if (fold(all[i].district) === key) return all[i].district;
+    return key;
+  }
   function renderSearch() {
     var inp = $('srchIn'), box = $('srchRes'), x = $('srchX');
     x.hidden = !inp.value;
@@ -2413,8 +2499,17 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     box.textContent = '';
     if (list === null) { box.hidden = true; return; }
     box.hidden = false;
-    if (!list.length) { box.appendChild(el('li', 'none', 'Bu isimde mekan bulunamadı. Yazılışını değiştirip dene ya da Harita sekmesine bak.')); return; }
-    box.appendChild(el('li', 'none', list.length + ' mekan bulundu · en yakından başlıyor'));
+    if (!list.length) {
+      if (list.geo) {
+        var gt = list.geo.where + (list.geo.cat ? ' · ' + list.geo.cat : '') + (list.geo.name ? ' · ' + list.geo.name : '');
+        box.appendChild(el('li', 'none', gt + ': kayıtlı mekan bulunamadı. Başka bir tür ya da semt dene.'));
+      } else box.appendChild(el('li', 'none', 'Bu isimde mekan bulunamadı. Yazılışını değiştirip dene ya da Harita sekmesine bak.'));
+      return;
+    }
+    if (list.geo) {
+      var gh = [list.geo.where, list.geo.cat, list.geo.name].filter(Boolean).join(' · ');
+      box.appendChild(el('li', 'none', gh + ' · ' + list.length + ' mekan · en yakından başlıyor'));
+    } else box.appendChild(el('li', 'none', list.length + ' mekan bulundu · en yakından başlıyor'));
     list.forEach(function (p) {
       var li = el('li'), b = el('button'); b.type = 'button';
       var t = el('span', 'tile ' + p.cat); t.innerHTML = ICONS[p.cat]; b.appendChild(t);
