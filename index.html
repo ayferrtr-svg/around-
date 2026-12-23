@@ -541,6 +541,36 @@ html[data-theme="dark"] .toast { background: var(--surface); }
 #recList { text-align: left; }
 
 .intents > .icard:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 96px; }
+/* Mekan ekle */
+.addf { gap: 14px; }
+.addf label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--ink); }
+.addf label small { font-weight: 400; color: var(--ink-2); }
+.addf input[type=text], .addf input[type=time], .addf select { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.addf input:focus, .addf select:focus { outline: 2px solid var(--cini); outline-offset: 1px; }
+.addf .two { display: flex; gap: 10px; } .addf .two > div { flex: 1; }
+.addf .minimap { height: 230px; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line); background: var(--cini-soft); }
+.addf .locrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.addf .locst { font-size: 13px; color: var(--ink-2); }
+.addf .locst.ok { color: var(--ok); font-weight: 600; }
+.addf .err { color: var(--bad); font-size: 14px; font-weight: 600; margin: 0; }
+.addf .hint { color: var(--ink-2); font-size: 13px; margin: 0; }
+.addbtn, .addgo, .addsec { border: 0; border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+.addbtn, .addgo { background: var(--accent); color: #fff; }
+.addsec { background: var(--accent-soft); color: var(--accent-dark); }
+.addgo { width: 100%; padding: 14px; font-size: 16px; }
+#srchRes li.addrow { list-style: none; padding: 8px 4px; }
+#srchRes li.addrow .addbtn { width: 100%; }
+.minebox { margin: 14px 0; padding: 14px; border-radius: 18px; background: var(--cini-soft); display: flex; flex-direction: column; gap: 10px; }
+.minebox p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.addtoast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font-weight: 600; z-index: 80; max-width: 86vw; text-align: center; }
+.addf details { border: 1.5px solid var(--line); border-radius: 16px; padding: 4px 14px; background: var(--bg); }
+.addf details summary { cursor: pointer; font-weight: 700; padding: 10px 0; color: var(--ink); list-style: none; display: flex; justify-content: space-between; }
+.addf details summary::-webkit-details-marker { display: none; }
+.addf details summary::after { content: '＋'; color: var(--accent-dark); }
+.addf details[open] summary::after { content: '−'; }
+.addf details .fgrp { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 14px; }
+.addf details .seg { flex-wrap: wrap; border-radius: 18px; }
+.addf details .seg button { padding: 8px 10px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -598,7 +628,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
         </div>
         <div class="intents" id="intentCards"></div>
         <div class="near" id="near"></div>
-        <p class="foot" style="text-align:center">Sürüm 22 · 22 Aralık</p>
+        <p class="foot" style="text-align:center">Sürüm 23 · 23 Aralık</p>
       </section>
 
       <section class="view" id="step2" hidden>
@@ -708,7 +738,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
   <aside class="dpanel" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="dhead"><b>Around</b><button id="dclose" type="button" aria-label="Menüyü kapat">×</button></div>
     <div id="dlist"></div>
-    <p class="dfoot">Sürüm 22 · Bursa için yapıldı</p>
+    <p class="dfoot">Sürüm 23 · Bursa için yapıldı</p>
   </aside>
 </div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
@@ -1031,6 +1061,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     try { localStorage.setItem(LOCAL_KEY, JSON.stringify(local)); return true; } catch (e) { return false; }
   }
   function rebuildPlaces() {
+    curatedRaw = curatedRaw.filter(function (c) { return !c.mine; }).concat(loadMine());
     places = rawPlaces.map(function (r) {
       var p = {};
       for (var k in r) p[k] = r[k];
@@ -1358,7 +1389,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
       dist: null, bearing: 0, oh: null, price: c.price == null ? null : c.price,
       plugLevel: c.plug == null ? null : c.plug, wifiQ: c.wifi == null ? null : c.wifi, noise: c.noise == null ? null : c.noise,
       desk: c.desk == null ? null : c.desk, group: c.group == null ? null : c.group, nosmoke: c.nosmoke == null ? null : c.nosmoke, pet: c.pet == null ? null : c.pet, access: c.access == null ? null : c.access, bbq: c.bbq == null ? null : c.bbq, rating: null, reviews: 0, note: '',
-      district: c.district || '', area: c.area || '', blurb: c.note || '', curated: true
+      district: c.district || '', area: c.area || '', blurb: c.note || '', curated: true, mine: !!c.mine
     };
     try { p.oh = parseOpeningHours(c.hours); } catch (e) { p.oh = null; }
     if (pos && p.lat != null && p.lon != null) {
@@ -2256,7 +2287,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     var s = $('sheet'); s.hidden = false; s.scrollTop = 0;
     $('sback').focus();
   }
-  function closeSheet() { $('sheet').hidden = true; openDrawer(); refreshBadge(); }
+  function closeSheet() { if (addMode) { closeAdd(); return; } $('sheet').hidden = true; openDrawer(); refreshBadge(); }
   function segmented(opts, cur, on) {
     var seg = el('div', 'seg'); seg.setAttribute('role', 'group');
     opts.forEach(function (o) {
@@ -2303,7 +2334,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     var del = el('button', 'sbtn alt', 'Kaydettiklerimi ve yorumlarımı sil'); del.type = 'button';
     del.addEventListener('click', function () {
       if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'Emin misin? Silmek için tekrar dokun'; return; }
-      ['around-saved-v1', 'around-reviews-v1', 'around-local-v1', FBKEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      ['around-saved-v1', 'around-reviews-v1', 'around-local-v1', 'around-myplaces-v1', FBKEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       del.textContent = 'Silindi. Sayfa yenileniyor…'; setTimeout(function () { location.reload(); }, 700);
     });
     g3.appendChild(del); b.appendChild(g3);
@@ -2502,8 +2533,12 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     if (!list.length) {
       if (list.geo) {
         var gt = list.geo.where + (list.geo.cat ? ' · ' + list.geo.cat : '') + (list.geo.name ? ' · ' + list.geo.name : '');
-        box.appendChild(el('li', 'none', gt + ': kayıtlı mekan bulunamadı. Başka bir tür ya da semt dene.'));
-      } else box.appendChild(el('li', 'none', 'Bu isimde mekan bulunamadı. Yazılışını değiştirip dene ya da Harita sekmesine bak.'));
+        box.appendChild(el('li', 'none', gt + ': kayıtlı mekan bulunamadı. Başka bir tür ya da semt dene ya da yeni bir yer ekle.'));
+        box.appendChild(addRow('', '+ Mekan ekle'));
+      } else {
+        box.appendChild(el('li', 'none', 'Bu isimde mekan bulunamadı. Yazılışını değiştirip dene ya da kendin ekle.'));
+        box.appendChild(addRow(inp.value.replace(/\s+/g, ' ').trim(), '+ “' + inp.value.replace(/\s+/g, ' ').trim().slice(0, 30) + '” mekanını ekle'));
+      }
       return;
     }
     if (list.geo) {
@@ -2519,10 +2554,165 @@ html[data-theme="dark"] .toast { background: var(--surface); }
       b.addEventListener('click', function () { openDetail(p.id); });
       li.appendChild(b); box.appendChild(li);
     });
+    box.appendChild(addRow(list.geo ? '' : inp.value.replace(/\s+/g, ' ').trim(), 'Aradığın yok mu? Mekan ekle'));
   }
   $('srchIn').addEventListener('input', renderSearch);
   $('srchIn').addEventListener('search', renderSearch);
   $('srchX').addEventListener('click', function () { $('srchIn').value = ''; renderSearch(); $('srchIn').focus(); });
+
+  /* Mekan ekleme: aramada bulunamayan yeri kullanıcı kendi cihazına ekler */
+  var addMode = false, addMap = null;
+  function loadMine() { try { var a = JSON.parse(localStorage.getItem('around-myplaces-v1') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveMine(a) { try { localStorage.setItem('around-myplaces-v1', JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function addToast(msg) {
+    var t = el('div', 'addtoast', msg); t.setAttribute('role', 'status'); document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+  }
+  var ADD_DISTRICTS = ['Nilüfer', 'Osmangazi', 'Yıldırım', 'İnegöl', 'Mudanya', 'Gemlik', 'Karacabey', 'İznik', 'Gürsu', 'Kestel', 'Orhangazi', 'Yenişehir', 'Orhaneli', 'Mustafakemalpaşa'];
+  function nearestDistrict(lat, lon) {
+    var best = null, bd = 1e12;
+    curatedPlaces.forEach(function (p) {
+      if (p.lat == null || !p.district) return;
+      var d = haversine(lat, lon, p.lat, p.lon);
+      if (d < bd) { bd = d; best = p.district; }
+    });
+    return bd < 3000 ? best : '';
+  }
+  function openAddPlace(prefill) {
+    addMode = true;
+    openSheet('Mekan ekle', function (b) {
+      var g = el('div', 'sgroup addf');
+      var chosen = null, cat = 'cafe', marker = null;
+      function field(label, node, small) {
+        var w = el('div'); var l = el('label', null, label + (small ? ' ' : ''));
+        if (small) l.appendChild(el('small', null, small));
+        w.appendChild(l); w.appendChild(node); return w;
+      }
+      var name = el('input'); name.type = 'text'; name.maxLength = 60; name.value = prefill || ''; name.setAttribute('autocomplete', 'off'); name.id = 'addName';
+      g.appendChild(field('Mekanın adı', name));
+      var catW = el('div'); catW.appendChild(el('label', null, 'Tür'));
+      catW.appendChild(segmented([['cafe', 'Kafe'], ['food', 'Restoran'], ['park', 'Park'], ['activity', 'Aktivite']], cat, function (v) { cat = v; if (typeof bbqW !== 'undefined') { bbqW.hidden = v !== 'park'; if (v !== 'park') delete feat.bbq; } }));
+      g.appendChild(catW);
+      var locW = el('div'); locW.appendChild(el('label', null, 'Yeri haritada işaretle'));
+      var locrow = el('div', 'locrow'), useMe = el('button', 'addsec', 'Konumumu kullan'); useMe.type = 'button';
+      var locst = el('span', 'locst', 'Konum seçilmedi'); locrow.appendChild(useMe); locrow.appendChild(locst); locW.appendChild(locrow);
+      var mm = el('div', 'minimap'); mm.id = 'addMap'; mm.style.marginTop = '10px'; locW.appendChild(mm);
+      locW.appendChild(el('p', 'hint', 'Haritaya dokunarak yerin konumunu seç.'));
+      g.appendChild(locW);
+      var dsel = el('select'); dsel.id = 'addDist';
+      var o0 = el('option', null, 'Seçme'); o0.value = ''; dsel.appendChild(o0);
+      ADD_DISTRICTS.forEach(function (d) { var o = el('option', null, d); o.value = d; dsel.appendChild(o); });
+      var two = el('div', 'two'); two.appendChild(field('İlçe', dsel, '(isteğe bağlı)'));
+      var area = el('input'); area.type = 'text'; area.maxLength = 40; area.id = 'addArea'; two.appendChild(field('Semt', area, '(isteğe bağlı)'));
+      g.appendChild(two);
+      var hw = el('div', 'two'), ho = el('input'), hc = el('input'); ho.type = 'time'; hc.type = 'time'; ho.id = 'addOpen'; hc.id = 'addClose';
+      hw.appendChild(field('Açılış', ho, '(isteğe bağlı)')); hw.appendChild(field('Kapanış', hc, '(isteğe bağlı)'));
+      g.appendChild(hw);
+      var feat = {};
+      var fd = el('details'); fd.appendChild(el('summary', null, 'Wi-Fi, priz, ses ve diğer özellikler'));
+      var fg = el('div', 'fgrp'); fd.appendChild(fg);
+      function frow(label, key, opts) {
+        var w = el('div'); w.appendChild(el('label', null, label));
+        w.appendChild(segmented([['', 'Bilmiyorum']].concat(opts.map(function (o) { return [String(o[0]), o[1]]; })), '', function (v) {
+          if (v === '') delete feat[key]; else feat[key] = (v === 'true') ? true : (v === 'false') ? false : Number(v);
+        }));
+        fg.appendChild(w); return w;
+      }
+      frow('Wi-Fi', 'wifi', [[0, 'Yok'], [1, 'Var'], [2, 'İyi']]);
+      frow('Priz', 'plug', [[0, 'Yok'], [1, 'Bazı masalarda'], [2, 'Her masada']]);
+      frow('Ses düzeyi', 'noise', [[1, 'Sakin'], [2, 'Orta'], [3, 'Gürültülü']]);
+      frow('Masalar', 'desk', [[1, 'Küçük'], [2, 'Geniş']]);
+      frow('Fiyat', 'price', [[0, 'Ücretsiz'], [1, '₺'], [2, '₺₺'], [3, '₺₺₺']]);
+      frow('Sigarasız alan', 'nosmoke', [[true, 'Evet'], [false, 'Hayır']]);
+      frow('Grup masası', 'group', [[true, 'Var']]);
+      frow('Evcil hayvan dostu', 'pet', [[true, 'Evet']]);
+      frow('Engelli erişimi', 'access', [[true, 'Var']]);
+      var bbqW = frow('Mangal', 'bbq', [[true, 'Yapılabilir'], [false, 'Yapılamaz']]); bbqW.hidden = true;
+      g.appendChild(fd);
+      var note = el('input'); note.type = 'text'; note.maxLength = 120; note.id = 'addNote';
+      g.appendChild(field('Kısa not', note, '(isteğe bağlı)'));
+      var err = el('p', 'err'); err.hidden = true; g.appendChild(err);
+      var go = el('button', 'addgo', 'Ekle'); go.type = 'button'; g.appendChild(go);
+      g.appendChild(el('p', 'hint', 'Eklediğin yer sadece bu cihazda görünür. Dilediğin zaman silebilirsin.'));
+      b.appendChild(g);
+
+      function setLoc(lat, lon, move) {
+        chosen = { lat: lat, lon: lon };
+        locst.textContent = 'Konum seçildi · ' + lat.toFixed(4) + ', ' + lon.toFixed(4); locst.className = 'locst ok';
+        if (addMap) {
+          if (marker) marker.setLatLng([lat, lon]); else marker = L.marker([lat, lon]).addTo(addMap);
+          if (move) addMap.setView([lat, lon], Math.max(addMap.getZoom(), 16));
+        }
+        if (!dsel.value) { var nd = nearestDistrict(lat, lon); if (nd) dsel.value = nd; }
+      }
+      setTimeout(function () {
+        if (addMap) { try { addMap.remove(); } catch (e) {} addMap = null; }
+        if (typeof L === 'undefined') { mm.textContent = 'Harita yüklenemedi. “Konumumu kullan” ile devam edebilirsin.'; return; }
+        var c = pos ? [pos.lat, pos.lon] : [40.1885, 29.0610];
+        addMap = L.map(mm).setView(c, 15);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(addMap);
+        addMap.on('click', function (e) { setLoc(e.latlng.lat, e.latlng.lng, false); });
+        addMap.invalidateSize();
+      }, 80);
+      useMe.addEventListener('click', function () {
+        if (pos) { setLoc(pos.lat, pos.lon, true); return; }
+        locst.textContent = 'Konum alınıyor…'; locst.className = 'locst';
+        try {
+          navigator.geolocation.getCurrentPosition(function (r) {
+            pos = pos || { lat: r.coords.latitude, lon: r.coords.longitude, acc: Math.round(r.coords.accuracy || 0) };
+            setLoc(r.coords.latitude, r.coords.longitude, true);
+          }, function () { locst.textContent = 'Konum alınamadı. Haritaya dokunarak seç.'; locst.className = 'locst'; }, { enableHighAccuracy: true, timeout: 12000 });
+        } catch (e) { locst.textContent = 'Konum alınamadı. Haritaya dokunarak seç.'; }
+      });
+      function fail(m) { err.textContent = m; err.hidden = false; }
+      go.addEventListener('click', function () {
+        err.hidden = true;
+        var nm = name.value.replace(/\s+/g, ' ').trim();
+        if (nm.length < 2) { fail('Mekanın adını yaz.'); name.focus(); return; }
+        if (!chosen) { fail('Yerin konumunu haritadan seç ya da “Konumumu kullan”a bas.'); return; }
+        if ((ho.value && !hc.value) || (!ho.value && hc.value)) { fail('Açılış ve kapanış saatini birlikte gir ya da ikisini de boş bırak.'); return; }
+        var fn = fold(nm);
+        var dup = null;
+        curatedPlaces.concat(places).forEach(function (p) {
+          if (!dup && p.lat != null && fold(p.name) === fn && haversine(chosen.lat, chosen.lon, p.lat, p.lon) < 150) dup = p;
+        });
+        if (dup) { fail('“' + dup.name + '” bu konumda zaten kayıtlı. Aramadan bulabilirsin.'); return; }
+        var rec = { id: 'u' + Date.now().toString(36), name: nm, cat: cat, lat: chosen.lat, lon: chosen.lon, district: dsel.value, area: area.value.trim(), hours: (ho.value && hc.value) ? 'Mo-Su ' + ho.value + '-' + hc.value : '', note: note.value.trim(), mine: true };
+        for (var fk in feat) rec[fk] = feat[fk];
+        var arr = loadMine(); arr.push(rec);
+        if (!saveMine(arr)) { fail('Kaydedilemedi. Tarayıcı depolaması dolu ya da kapalı olabilir.'); return; }
+        rebuildPlaces();
+        closeAdd();
+        $('srchIn').value = ''; renderSearch();
+        render();
+        addToast('“' + nm + '” eklendi');
+        openDetail('c-' + rec.id);
+      });
+      setTimeout(function () { name.focus(); }, 120);
+    });
+  }
+  function closeAdd() {
+    if (addMap) { try { addMap.remove(); } catch (e) {} addMap = null; }
+    addMode = false; $('sheet').hidden = true;
+  }
+  function addRow(prefill, label) {
+    var li = el('li', 'addrow'), b = el('button', 'addbtn', label); b.type = 'button';
+    b.addEventListener('click', function () { openAddPlace(prefill); });
+    li.appendChild(b); return li;
+  }
+  function mineBox(p) {
+    var box = el('div', 'minebox');
+    box.appendChild(el('p', null, 'Bu yeri sen ekledin. Sadece bu cihazda görünür.'));
+    var del = el('button', 'addsec', 'Bu yeri sil'); del.type = 'button';
+    var armed = false;
+    del.addEventListener('click', function () {
+      if (!armed) { armed = true; del.textContent = 'Emin misin? Sil'; return; }
+      var id = p.id.replace(/^c-/, '');
+      saveMine(loadMine().filter(function (m) { return m.id !== id; }));
+      rebuildPlaces(); closeDetail(); render(); addToast('Yer silindi');
+    });
+    box.appendChild(del); return box;
+  }
   function renderHome() {
     refreshBadge();
     /* hava kartı */
@@ -2765,6 +2955,7 @@ html[data-theme="dark"] .toast { background: var(--surface); }
     tagsFor(p).forEach(function (t) { row.appendChild(el('span', 'tag', t)); });
     v.appendChild(row);
     if (p.note) v.appendChild(el('div', 'mynote', 'Notum: ' + p.note));
+    if (p.mine) v.appendChild(mineBox(p));
 
     var acts = el('div', 'acts');
     acts.appendChild(directionsAction(p));
